@@ -1,0 +1,44 @@
+# RISC-V Parameter Extraction Results
+# Model: llama3.2:1b (Ollama, local 1.3GB) (Trial 2: Temp 0.3, Top-p 0.9, Top-k 40)
+# Generated: 2026-01-28T02:20:55.707381
+
+# Source: Privileged Spec 19.3.1
+parameters:
+  - name: cache_size
+    description: Size of the cache
+    type: size
+    constraints:
+      - None specified
+
+  - name: organization
+    description: Organization or structure of caches and cache blocks in a system
+    type: string
+    constraints:
+      - implementation-specific
+
+# Source: Privileged Spec 2.1
+parameters:
+- name: cache_size
+  description: Size of the cache
+  type: size
+  constraints:
+    - None specified
+
+- name: csr_accessibility
+  description: Conventional R/W accessibility of CSRs according to (address mapping)[https://docs.riscv.org/reference/isa/priv/priv-csrs.html#2-1-csr-address-mapping-conventions]
+  type: string
+  constraints:
+    - None specified
+
+- name: csr_write_accessibility
+  description: By convention, the upper 4 bits of the CSR address (csr[11:8]) are used to encode the read and write accessibility of the CSRs according to privilege level as shown in (Table 1)[https://docs.riscv.org/reference/isa/priv/priv-csrs.html#csrrwpriv]
+  type: string
+  constraints:
+    - None specified
+
+- name: csr_read_accessibility
+  description: The top two bits (csr[11:10]) indicate whether the register is read/write (00,01, or 10) or read-only (11)
+  type: integer
+  constraints:
+    - None specified
+
