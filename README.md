@@ -1,49 +1,65 @@
-# RISC-V Parameter Extraction Challenge
+# RISC-V Parameter Extraction - LFX Code Challenge
 
-**LFX Mentorship Application Project** - AI-assisted extraction of architectural parameters from RISC-V specifications.
+Code challenge submission for the LFX program project: **AI-assisted extraction of architectural parameters from RISC-V specifications**
 
-## Challenge
+See [challengeDescription.md](challengeDescription.md) for full challenge requirements.
 
-Extract configurable architectural parameters from RISC-V ISA specification text snippets using LLMs. Parameters are implementation-defined aspects marked by keywords like "implementation-specific", "by convention", "optional", or "may".
+## Overview
+
+This repository demonstrates AI-powered extraction of architectural parameters from RISC-V ISA specification snippets. Parameters are identified by keywords like "implementation-specific", "by convention", "optional", "may/might/should".
 
 ## Approach
 
-Developed two distinct extraction pipelines to demonstrate different model capabilities:
+Implemented two distinct extraction pipelines to showcase different model capabilities:
 
 ### 1. Gemini 2.5 Flash (Cloud Model)
-- **Implementation**: `gemini_ai_params_extractor.py`
-- **Model Size**: Large cloud-based API
-- **Features**: URL fragment parsing, web scraping for linked specifications
-- **Configuration**: Temperature: 0.1, Top-p: 0.8, Top-k: 20
-- **Results**: 4 parameters with detailed, accurate descriptions
+- **Model**: gemini-2.5-flash (large context, cloud API)
+- **Parameters**: Temperature 0.1, Top-p 0.8, Top-k 20
+- **Features**: 
+  - Web scraping for linked references
+  - Fragment-based URL parsing (#anchors)
+  - High accuracy with detailed descriptions
+- **Results**: 4 parameters extracted ([extracted_parameters_gemini.yaml](extracted_parameters_gemini.yaml))
 
 ### 2. Llama 3.2:1b (Local Model)
-- **Implementation**: `ollama_ai_params_extractor.py`
-- **Model Size**: 1.3GB local model via Ollama
-- **Features**: YAML cleaning, anti-hallucination post-processing
-- **Configuration**: Temperature: 0.3, Top-p: 0.9, Top-k: 40
-- **Results**: 5 parameters demonstrating offline capability
+- **Model**: llama3.2:1b via Ollama (1.3GB, local/offline)
+- **Parameters**: Temperature 0.3, Top-p 0.9, Top-k 40
+- **Features**:
+  - Completely local execution
+  - YAML post-processing to remove LLM commentary
+  - Iterative prompt refinement for small model optimization
+- **Results**: 5 parameters extracted ([extracted_parameters_ollama.yaml](extracted_parameters_ollama.yaml))
 
-## Key Features
+## Key Challenges & Solutions
 
-- **Hyperlink Following**: Automatically fetches and parses referenced specification sections using fragment anchors
-- **Prompt Engineering**: Iteratively refined prompts to balance extraction completeness with accuracy
-- **Output Validation**: Custom YAML cleaning to remove LLM commentary and ensure valid formatting
-- **Model Comparison**: Demonstrates trade-offs between large cloud APIs vs. small local models
+**Challenge**: Small local models tend to hallucinate constraints and add conversational text
+- **Solution**: Implemented `clean_yaml_output()` function to strip LLM commentary and enforce strict YAML-only responses
 
-## Results
+**Challenge**: Specifications contain hyperlinks to additional context
+- **Solution**: Built web scraper with HTML fragment parsing to fetch and include linked content
 
-Both extractors successfully identify architectural parameters and format them as structured YAML with:
-- `name`: Parameter identifier
-- `description`: Functional description from specification
-- `type`: Data type (size, integer, bitfield, encoding)
-- `constraints`: Explicit limitations or "None specified"
+**Challenge**: Balancing extraction completeness vs. accuracy
+- **Solution**: Tested multiple temperature/sampling configurations through trial-and-error approach
 
-See `extracted_parameters_gemini.yaml` and `extracted_parameters_ollama.yaml` for complete outputs.
+## Results Comparison
 
-## Technologies
+| Model | Parameters Found | Characteristics |
+|-------|-----------------|-----------------|
+| Gemini 2.5 Flash | 4 | Precise, detailed descriptions, no hallucinations |
+| Llama 3.2:1b | 5 | Good coverage, required post-processing, some noise |
 
-- **LLMs**: Google Gemini 2.5 Flash, Meta Llama 3.2:1b
-- **Frameworks**: Ollama (local inference), Google GenAI SDK
-- **Libraries**: BeautifulSoup4 (web scraping), PyYAML, requests
-- **Languages**: Python 3.13
+Both models successfully identified implementation-specific parameters, demonstrating the viability of both cloud and edge AI for specification analysis.
+
+## Usage
+
+**Gemini**:
+```bash
+export GEMINI_API_KEY="your-api-key"
+python gemini_ai_params_extractor.py
+```
+
+**Ollama** (requires Ollama running locally):
+```bash
+ollama serve  # Start server
+python ollama_ai_params_extractor.py
+```
