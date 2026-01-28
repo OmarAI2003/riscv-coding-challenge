@@ -1,0 +1,28 @@
+# RISC-V Parameter Extraction Results
+# Model: gemini-2.5-flash (Temperature: 0.1, Top-p: 0.8, Top-k: 20)
+# Generated: 2026-01-27T07:28:10.595037
+
+# Source: Privileged Spec 19.3.1
+parameters:
+  - name: cache_capacity
+    description: Defines the total storage capacity of a cache. This parameter is implementation-specific.
+    type: size
+    constraints: None specified in the provided text.
+  - name: cache_organization
+    description: Defines the structural arrangement and organization of a cache. This parameter is implementation-specific.
+    type: encoding
+    constraints: None specified in the provided text.
+  - name: cache_block_size
+    description: Defines the size of a cache block, which represents a contiguous, naturally aligned range of memory locations. This parameter is implementation-specific.
+    type: size
+    constraints:
+      - Must be a power-of-two (NAPOT).
+      - Shall be uniform throughout the system for initial CMO extensions.
+
+# Source: Privileged Spec 2.1
+parameters:
+  - name: csr_address_accessibility_encoding_scheme
+    description: Defines the encoding scheme used for the upper 4 bits of the CSR address (csr[11:8]) to determine read/write accessibility and the minimum privilege level required for access. While a specific convention is described, implementations may define their own.
+    type: encoding
+    constraints: Applies to csr[11:8]. The conventional scheme uses csr[11:10] for R/W status (00,01,10 for R/W; 11 for R/O) and csr[9:8] for the lowest privilege level.
+
