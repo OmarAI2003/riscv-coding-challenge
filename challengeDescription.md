@@ -6,11 +6,11 @@ Develop prompts which extract the parameters from the snippets of text from the 
 
 Please submit the following information:
 
-Details about the LLM(s) used (name, version, context length etc.)
+1.Details about the LLM(s) used (name, version, context length etc.)
 
-Prompts: Especially how you developed and refined the prompt, dealt with model hallucinations etc.
+2.Prompts: Especially how you developed and refined the prompt, dealt with model hallucinations etc.
 
-Results formatted as a YAML file with fields for name, description, type and constraints etc.
+3.Results formatted as a YAML file with fields for name, description, type and constraints etc.
 
 
 

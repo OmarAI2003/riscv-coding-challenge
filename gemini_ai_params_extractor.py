@@ -137,8 +137,8 @@ def extract_parameters(snippet_text, include_links=False):
     # Configure generation parameters for better structured output
     generation_config = {
         'temperature': 0.1,  # Low but not too rigid
-        'top_p': 0.8,        # Slightly broader sampling
-        'top_k': 30,         # vocabulary options
+        'top_p': 0.6,        # Slightly broader sampling
+        'top_k': 20,         # vocabulary options
         'max_output_tokens': 4096,
         'candidate_count': 1,
     }
@@ -161,7 +161,7 @@ def extract_parameters(snippet_text, include_links=False):
 
 
 if __name__ == "__main__":
-    print(f"Model: gemini-2.5-flash | Temperature: 0.1 | Top-p: 0.8 | Top-k: 20")
+    print(f"Model: gemini-2.5-flash | Temperature: 0.1 | Top-p: 0.6 | Top-k: 25")
     print(f"{'='*60}\n")
     
     all_results = []

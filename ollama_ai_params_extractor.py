@@ -114,7 +114,7 @@ def extract_parameters(snippet_text, include_links=False):
             'stream': False,
             'options': {
                 'temperature': 0.3,   # Moderate for better extraction
-                'top_p': 0.9,         # Broader sampling
+                'top_p': 0.8,         # Broader sampling
                 'top_k': 40,          # More vocabulary
                 'num_predict': 2000,  # Medium output
                 'num_ctx': 2048,      # Standard context
@@ -137,7 +137,7 @@ def extract_parameters(snippet_text, include_links=False):
 
 
 if __name__ == "__main__":
-    print(f"Model: llama3.2:1b (Ollama, 1.3GB) | Trial 2 - Temp: 0.3 | Top-p: 0.9 | Top-k: 40")
+    print(f"Model: llama3.2:1b (Ollama, 1.3GB) | Trial 2 - Temp: 0.3 | Top-p: 0.8 | Top-k: 40")
     print(f"{'='*60}\n")
     
     all_results = []
@@ -159,7 +159,7 @@ if __name__ == "__main__":
     output_file = "extracted_parameters_ollama.yaml"
     with open(output_file, 'w') as f:
         f.write(f"# RISC-V Parameter Extraction Results\n")
-        f.write(f"# Model: llama3.2:1b (Ollama, local 1.3GB) (Trial 2: Temp 0.3, Top-p 0.9, Top-k 40)\n")
+        f.write(f"# Model: llama3.2:1b (Ollama, local 1.3GB) (Trial 2: Temp 0.3, Top-p 0.8, Top-k 40)\n")
         f.write(f"# Generated: {__import__('datetime').datetime.now().isoformat()}\n\n")
         
         for item in all_results:
